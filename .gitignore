@@ -1,0 +1,6 @@
+node_modules
+out
+dist
+.DS_Store
+# 出图试的稿子（图标、看板娘的各种候选），只留在本地
+build/candidates

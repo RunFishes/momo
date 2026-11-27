@@ -1,0 +1,31 @@
+// 写完审稿开关（输入框底下「自动」旁边）：和「思考」一样的灰色描边小胶囊；开着时字和边框深一点，不像「自动」那样亮琥珀色（它不改书）
+
+.pill {
+  flex-shrink: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+  &:hover {
+    color: var(--foreground);
+    background: var(--accent);
+  }
+
+  &.on {
+    color: var(--foreground);
+    border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  }
+}

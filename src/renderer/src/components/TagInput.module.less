@@ -1,0 +1,53 @@
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 3px 6px;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+
+  &:focus-within {
+    border-color: var(--ring);
+  }
+
+  input {
+    flex: 1;
+    min-width: 80px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: var(--foreground);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--secondary);
+
+  button {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.6;
+    &:hover {
+      opacity: 1;
+      background: var(--border);
+    }
+  }
+  svg {
+    width: 10px;
+    height: 10px;
+  }
+}

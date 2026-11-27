@@ -1,0 +1,238 @@
+.tree {
+  padding: 6px 6px 16px;
+  font-size: 13px;
+}
+
+.section {
+  margin-top: 6px;
+}
+
+// 分区里的东西整体缩一级：正文 › 第一卷 › 章，设定 › 角色 › 卡，层级一眼看得出
+.sectionBody {
+  padding-left: 12px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  border-radius: 6px;
+
+  &:hover {
+    background: var(--sidebar-accent);
+  }
+  .grow {
+    flex: 1;
+  }
+}
+
+.caret {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  transition: transform 0.12s;
+
+  &.open {
+    transform: rotate(90deg);
+  }
+}
+
+.add {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  opacity: 0;
+  cursor: pointer;
+  color: var(--muted-foreground);
+
+  &:hover {
+    background: var(--border);
+    color: var(--foreground);
+  }
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.sectionHead:hover .add,
+.row:hover .add {
+  opacity: 1;
+}
+
+// 章节行上的「审稿」：平时不占地方（章名能多露几个字），指到这一行或这章正打开着才显出来
+.act {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--muted-foreground);
+
+  &:hover {
+    background: var(--border);
+    color: var(--foreground);
+  }
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+.row:hover .act,
+.row.active .act {
+  display: flex;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background: var(--sidebar-accent);
+  }
+  &.active {
+    background: var(--sidebar-accent);
+    font-weight: 500;
+    box-shadow: inset 2px 0 0 var(--primary);
+  }
+  &.dropBefore::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: -1px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--primary);
+  }
+  &.dropInto {
+    outline: 1px dashed var(--primary);
+  }
+  &.dragging {
+    opacity: 0.4;
+  }
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// 章名和后面的小标记挨着：名字太长先省略名字，标记不缩
+.name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .label {
+    flex: 0 1 auto;
+  }
+}
+
+// 记账以后又改过的章：「改过」小标签，和会话里自动应用的卡片一个琥珀色
+@amber: #d97706;
+.stale {
+  flex-shrink: 0;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 15px;
+  color: @amber;
+  background: color-mix(in oklch, @amber 12%, transparent);
+  cursor: help;
+}
+
+.num {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.words {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+
+  &.over {
+    color: var(--destructive);
+    font-weight: 600;
+  }
+}
+
+// 状态点：构思灰、草稿黄、修改中橙、定稿绿、已发布蓝
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #a1a1aa;
+
+  &[data-s='草稿'] {
+    background: #eab308;
+  }
+  &[data-s='修改中'] {
+    background: #f97316;
+  }
+  &[data-s='定稿'] {
+    background: #22c55e;
+  }
+  &[data-s='已发布'] {
+    background: #3b82f6;
+  }
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.indent1 {
+  padding-left: 20px;
+}
+.indent2 {
+  padding-left: 34px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ring);
+  border-radius: 4px;
+  font-size: 13px;
+  background: var(--background);
+  outline: none;
+}
+
+.empty {
+  padding: 4px 6px 4px 26px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}

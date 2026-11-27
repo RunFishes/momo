@@ -1,0 +1,68 @@
+.list {
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px 92px 1fr;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+/* 一轮的开头和结尾 */
+.edge {
+  background: var(--muted);
+}
+/* 出错、护栏触发 */
+.warn {
+  background: color-mix(in oklch, var(--destructive) 8%, transparent);
+}
+
+.time {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.label {
+  font-weight: 500;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.footer {
+  align-items: center;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.grow {
+  flex: 1;
+}

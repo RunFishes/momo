@@ -1,0 +1,52 @@
+// 当前模型（输入框底下最左边）：平时就是一行灰字带个小箭头，指上去才显出能点；名字太长就省略
+.trigger {
+  min-width: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: -6px;
+  padding: 0 4px 0 6px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  svg {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+  }
+  &:hover,
+  &[data-state='open'] {
+    color: var(--foreground);
+    background: var(--accent);
+  }
+}
+
+.menu {
+  min-width: 240px;
+  max-width: 360px;
+}
+
+// 服务商名：小一号的灰字，当分组标题
+.group {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.id {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

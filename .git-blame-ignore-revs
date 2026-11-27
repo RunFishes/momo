@@ -1,0 +1,3 @@
+# 只动格式的大提交：git blame 跳过它们（git config blame.ignoreRevsFile .git-blame-ignore-revs）
+# 代码统一用 Prettier 格式化
+d8e928d5d7d6233ad47d7b6485a0dadde0b7482b

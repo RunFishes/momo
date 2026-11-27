@@ -1,0 +1,59 @@
+// 思考深浅（输入框底下模型名旁边）：和「自动」一样的灰色描边小胶囊；选了某一档时字和边框深一点，提醒这一轮不是默认
+
+.pill {
+  flex-shrink: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+  &:hover,
+  &[data-state='open'] {
+    color: var(--foreground);
+    background: var(--accent);
+  }
+
+  &.set {
+    color: var(--foreground);
+    border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  }
+}
+
+.menu {
+  width: 260px;
+}
+
+// 档名不换行，说明靠右、太长就自己折
+.name {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.hint {
+  margin-left: auto;
+  padding-left: 12px;
+  min-width: 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.foot {
+  margin: 0;
+  padding: 4px 8px 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}

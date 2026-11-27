@@ -1,0 +1,75 @@
+# 打安装包（electron-builder）：npm run pack:mac / npm run pack:win，出来的东西在 dist/。
+# 说明见 README 的「打安装包」。
+
+# 名字这几样在 src/shared/brand.ts 里也各有一份，要一起改（tests/brand.test.ts 看着）
+appId: com.momowriter.desktop
+productName: 墨墨
+
+directories:
+  output: dist
+  buildResources: build
+
+# 包里只放编译好的东西（out/）；源码、测试、文档都不带。
+# package.json 的 dependencies 会自动带上：那里只留主进程运行时要的包，
+# 界面用的（React、编辑器、图标……）在 devDependencies 里，已经打进 out/renderer 了。
+# 这条规矩 tests/packaging.test.ts 看着。
+files:
+  - out/**
+  - package.json
+
+# 带上的包没有要按系统编译的，不用重编（所以在 Mac 上也能打 Windows 的包）
+npmRebuild: false
+
+# 只在本机打包，不往任何地方传，也不做自动更新。
+# 不写这一条的话，它看到环境变量里有 GITLAB_TOKEN / GH_TOKEN 之类就会自己认一个发布渠道，往包里塞更新配置。
+publish: null
+
+# 做 Windows 安装程序的工具（makensis）用新的那一套：老的那套在 Mac 上只有 Intel 版，
+# Apple 芯片的 Mac 要靠 Rosetta 才跑得动
+toolsets:
+  nsis: '1.2.1'
+
+# 安装包的文件名用英文，传来传去不会变乱码；装好以后显示的名字是「墨墨」
+artifactName: momo-${version}-${os}-${arch}.${ext}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.productivity
+  # 没有苹果的开发者证书：做个本机签名（Apple 芯片上不签名跑不起来）。
+  # 自己电脑上直接能开；发给别人，对方第一次打开要手动放行，见 README。
+  identity: '-'
+  hardenedRuntime: false
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+
+dmg:
+  # 不出给自动更新用的 .blockmap
+  writeUpdateInfo: false
+
+win:
+  icon: build/icon-win.png
+  # 程序文件用英文名，快捷方式和窗口上是「墨墨」
+  executableName: momo
+  target:
+    # 安装程序
+    - target: nsis
+      arch: [x64]
+    # 免安装的：解压出来双击 momo.exe 就能用
+    - target: zip
+      arch: [x64]
+
+# Windows 安装程序：一步一步的那种，装的时候能选装到哪个文件夹（默认 %LOCALAPPDATA%\Programs\momo；
+# 选的文件夹名字里不带 momo 的话，安装程序会在下面再建一层 momo）。只给当前用户装，不用管理员权限。
+# 装完桌面和开始菜单各有一个快捷方式。
+# 卸载时问一句要不要连书和设置一起删，默认不删（build/installer.nsh）：
+# 书在「文档\墨墨\novels」里，服务商配置在 %APPDATA%\momo 里。
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  shortcutName: 墨墨
+  # 删不删数据由 build/installer.nsh 里那句问话定，这个开关关着
+  deleteAppDataOnUninstall: false
+  # 不出给自动更新用的 .blockmap
+  differentialPackage: false

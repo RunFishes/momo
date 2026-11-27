@@ -1,0 +1,28 @@
+.shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.panes {
+  flex: 1;
+  min-width: 0;
+}
+
+.pane {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.focus {
+  // 专注模式：两侧收起后，中栏的周边信息淡下去
+  :global(.statusbar) {
+    opacity: 0.35;
+    transition: opacity 0.2s;
+  }
+  :global(.statusbar):hover {
+    opacity: 1;
+  }
+}

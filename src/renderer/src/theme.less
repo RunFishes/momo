@@ -1,0 +1,51 @@
+// 全局：字体、滚动条、拖动区。组件自己的样式写在各自的 .module.less 里。
+
+// 字体只在这里写一遍，别处用变量。每一串都是 Mac 的在前、Windows 的在后，最后交给系统挑。
+// 界面：苹方 / 微软雅黑
+@font-stack: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+// 正文：Mac 是「宋体-简」。Windows 用微软雅黑：系统自带的宋体（SimSun）和华文宋体在深色底、屏幕缩放下发虚，所以不用
+@serif-stack: 'Songti SC', 'Microsoft YaHei', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Noto Serif SC', serif;
+// 等宽：key、路径这些
+@mono-stack: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+:root {
+  --ui-font: @font-stack;
+  --serif-font: @serif-stack;
+  --mono-font: @mono-stack;
+}
+
+body {
+  font-family: var(--ui-font);
+  font-size: 14px;
+  user-select: none;
+}
+
+// macOS 隐藏标题栏后，顶部这条用来拖窗口。
+// 拖动区里的东西默认也跟着拖、点不动，所以凡是能点的都要放行：按钮、输入框、标签页、链接，或者手动加 .no-drag
+.drag {
+  -webkit-app-region: drag;
+  button,
+  input,
+  textarea,
+  a,
+  [role='combobox'],
+  [role='button'],
+  [role='tab'],
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
+// Windows、Linux 上标题栏归系统管（lib/platform.ts 给 <html> 打了记号）：页面里不再有拖动区，
+// 不然那一条上右键会弹出系统的窗口菜单、双击会把窗口放大
+:root[data-titlebar='system'] .drag {
+  -webkit-app-region: no-drag;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}

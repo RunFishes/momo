@@ -1,0 +1,403 @@
+.chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.thread {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 24px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  user-select: text;
+}
+
+.welcome {
+  margin: auto;
+  padding: 80px 24px;
+  text-align: center;
+  color: var(--muted-foreground);
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 8px;
+  }
+}
+
+.user {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--secondary);
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.assistant {
+  line-height: 1.8;
+}
+
+.byline {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin-bottom: 4px;
+}
+
+.reasoning {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+
+  summary {
+    cursor: pointer;
+  }
+
+  div {
+    margin-top: 6px;
+    padding-left: 10px;
+    border-left: 2px solid var(--border);
+    white-space: pre-wrap;
+  }
+}
+
+.error {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  color: var(--destructive);
+  background: color-mix(in oklch, var(--destructive) 10%, transparent);
+}
+
+.usage {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+/* 回复下面的「日志」 */
+.logBtn {
+  margin-left: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+}
+
+.cursor::after {
+  content: '▍';
+  animation: blink 1s steps(2) infinite;
+  color: var(--muted-foreground);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.composer {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 24px 20px;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+
+  &:focus-within {
+    border-color: var(--ring);
+  }
+
+  textarea {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    resize: none;
+    min-height: 44px;
+    max-height: 240px;
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+// 输入框底下左边：模型（点开能换）+ 思考深浅 + 自动模式开关
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ctx {
+  margin-left: 8px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.tools {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+// 子角色（写手、记账员）还在干活：一行进度，带个呼吸的点
+.working {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    animation: working-pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes working-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tool {
+  margin: 6px 0 0 12px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+
+  code {
+    font-size: 11px;
+    word-break: break-all;
+  }
+}
+
+.toolResult {
+  white-space: pre-wrap;
+  font-size: 11px;
+  opacity: 0.85;
+  max-height: 6em;
+  overflow: hidden;
+}
+
+.card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in oklch, #8b5cf6 35%, var(--border));
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  background: color-mix(in oklch, #8b5cf6 5%, transparent);
+
+  &:hover {
+    background: color-mix(in oklch, #8b5cf6 10%, transparent);
+  }
+  svg {
+    flex-shrink: 0;
+    color: #7c3aed;
+  }
+}
+
+.cardMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  b {
+    font-weight: 500;
+    font-size: 13px;
+  }
+  small {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.cardTodo {
+  font-size: 12px;
+  color: #7c3aed;
+  white-space: nowrap;
+}
+:global(.dark) .cardTodo,
+:global(.dark) .card svg {
+  color: #a78bfa;
+}
+
+/* 工具次数用完、先停下的回复下面：「接着做」 */
+.more {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in oklch, #8b5cf6 35%, var(--border));
+  border-radius: 999px;
+  font-size: 12px;
+  color: #7c3aed;
+  cursor: pointer;
+  background: transparent;
+
+  :global(.dark) & {
+    color: #a78bfa;
+  }
+
+  &:hover {
+    background: color-mix(in oklch, #8b5cf6 10%, transparent);
+  }
+}
+.cardDone {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+/* 会话压缩：前面多少条压成了纪要 */
+.compacted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 4px 0;
+  padding: 8px 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--muted-foreground);
+
+  span {
+    flex: 1;
+    min-width: 0;
+  }
+  button {
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 12px;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    &:hover {
+      color: var(--foreground);
+      text-decoration: underline;
+    }
+  }
+}
+
+.summaryText {
+  flex-basis: 100%;
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--foreground);
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+/* 自动模式：自动应用的卡片用琥珀色，下面一行「撤销这次改动」；输入框旁的「自动」标记 */
+@amber: #d97706;
+
+.cardAuto {
+  border-color: color-mix(in oklch, @amber 45%, var(--border));
+  background: color-mix(in oklch, @amber 7%, transparent);
+
+  svg {
+    color: @amber;
+  }
+}
+
+.cardAutoText {
+  font-size: 12px;
+  color: @amber;
+  white-space: nowrap;
+}
+
+.undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+}
+
+// 一条回复里提了好几个删除：卡片下面一个「全部删掉」
+.deleteAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border: 1px solid color-mix(in oklch, var(--destructive) 40%, var(--border));
+  border-radius: 7px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--destructive);
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in oklch, var(--destructive) 8%, transparent);
+  }
+}

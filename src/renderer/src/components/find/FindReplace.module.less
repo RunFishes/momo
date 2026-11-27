@@ -1,0 +1,72 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.scope {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+
+  button {
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    &.on {
+      color: var(--primary-foreground);
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+  }
+}
+
+.results {
+  max-height: 46vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.file {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  small {
+    margin-left: auto;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+}
+
+.sample {
+  margin: 4px 0 0 26px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  mark {
+    background: color-mix(in oklch, #eab308 40%, transparent);
+    color: var(--foreground);
+  }
+}
+
+.summary {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}

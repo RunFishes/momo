@@ -1,0 +1,6 @@
+# 编译产物、依赖不格式化；文档（md、html 模板和生成的架构说明）也不动，免得排版被改
+out/
+node_modules/
+package-lock.json
+*.md
+*.html

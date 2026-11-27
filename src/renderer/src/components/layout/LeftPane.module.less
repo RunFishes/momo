@@ -1,0 +1,91 @@
+.pane {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar);
+}
+
+.head {
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 14px;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.bookName {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border-radius: 6px;
+  padding: 2px 4px;
+  margin-left: -4px;
+  cursor: default;
+
+  button& {
+    cursor: pointer;
+  }
+  button&:hover {
+    background: var(--sidebar-accent);
+  }
+
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.foot {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.footBtn {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sidebar-accent);
+    color: var(--foreground);
+  }
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.badge {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+/* 外观菜单里每项后面的小字说明 */
+.hint {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
