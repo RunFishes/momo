@@ -6,6 +6,8 @@
 
 <p align="center">在自己电脑上写长篇小说的 AI 写作助手。AI 只提议，改不改你说了算。</p>
 
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
 ---
 
 墨墨是一个桌面应用（Mac / Windows）。一本书就是硬盘上的一个文件夹，正文、大纲、设定都是普通的 Markdown 文件，不上传、不锁格式，不用墨墨也能打开。
